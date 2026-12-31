@@ -458,7 +458,7 @@ function enter(id){if(N.exp&&N.exp.room===id&&N.exp.until>now()){toast('No puede
 const altoP=()=>R.walls?150:64;
 function fit(){const W=R.w*TW,H=R.h*TH,top=altoP(),ah=Math.max(200,VH-104-126);let z=Math.min(VW/(W+(R.walls?34:18)),ah/(H+top+22));z=clamp(z,.3,1.7);if(rid==='pista')z=Math.max(z,.68);cam.fit=cam.z=z;cam.x=W/2;cam.y0=(H+22-top)/2-(104+ah/2-midY())/z;cam.y=cam.y0;camLim()}
 function camLim(){const W=R.w*TW,H=R.h*TH,z=cam.z,hx=VW/2/z,a=-altoP()+(midY()-104)/z,b2=H+22-(VH-126-midY())/z;cam.x=W+34<=hx*2+1?W/2:clamp(cam.x,hx-17,W+17-hx);cam.y=a>=b2?cam.y0:clamp(cam.y,a,b2)}
-const VER=17;let calD=1.6,verT=-1e9;
+const VER=18;let calD=1.6,verT=-1e9;
 /* si hay una versión más nueva publicada, el juego se actualiza solo */
 async function versionNueva(){if(!FIREBASE||performance.now()-verT<6e4)return;verT=performance.now();try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.text());if(v>VER&&sessionStorage.getItem('v')!==String(v)&&!esJuego()){sessionStorage.setItem('v',v);location.replace(location.pathname+'?v='+v)}}catch(e){}}
 /* en los juegos rápidos baja la resolución si el celular no alcanza */
@@ -1363,7 +1363,7 @@ function envF(f){if(!ft.real||!ft.key)return;const p=miJ(),t=relR(),q=p&&(Math.h
  if(dk&&(f||t>(ft.ud||0)+(q||ft.uqd?.03:.4))){ft.ud=t;ft.uqd=q;difunde('c',dat(),f?1:0)}
  if(f||!td&&(gi||q&&!ft.uq)||t>(ft.ue||0)+(td?.7:q||ft.uq?cad():1.2)){ft.ue=t;ft.uq=q;ft.ua=p?p.a:0;N.D.set(R_('cancha/'+ft.key+'/c/'+N.uid),{...dat(),t:ts()}).catch(()=>{})}
  if(anfF()&&ft.f!=='espera'&&ft.ps.some(p=>p.bot)){const j=()=>JSON.stringify({m:ft.ini,s:horaR()/1000,l:ft.ps.filter(p=>p.bot).map(p=>[p.i,r2(p.x),r2(p.y),r2(Math.atan2(Math.sin(p.a),Math.cos(p.a))),(T<p.lun||T-p.dv<.3?1:0)+(T<p.rg?2:0)+(T-p.kt<.2?4:0)])});if(dk&&t>(ft.ujd||0)+.045){ft.ujd=t;difunde('j',j())}if(t>(ft.uj||0)+(td?.8:cad()*1.2)){ft.uj=t;N.D.set(R_('cancha/'+ft.key+'/j'),j()).catch(()=>{})}}
- if(!ft.pre&&duB()===N.uid&&(T>(ft.evB||0)||dk&&T>(ft.evD||0))){const m=ft.B.h!=null||Math.hypot(ft.B.vx,ft.B.vy)>.25;if(m||ft.um)envB(null,1);if(T>(ft.evB||0)||m)ft.um=m}}
+ if(!ft.pre&&duB()===N.uid&&(T>(ft.evB||0)||dk&&T>(ft.evD||0))){const m=ft.B.h!=null||Math.hypot(ft.B.vx,ft.B.vy)>.25;if(T-(ft.evR||-9)>1){ft.evR=T;envB()}else if(m||ft.um)envB(null,1);if(T>(ft.evB||0)||m)ft.um=m}}
 /* ---------- balón: un solo celular lo calcula ----------
    El dueño simula el balón y publica su recorrido. Los demás lo reproducen con un pequeño retraso, sin adivinar rebotes.
    Para tocarlo hay que pedirlo: solo el dueño puede entregarlo, así nunca hay dos jugadas distintas. */
