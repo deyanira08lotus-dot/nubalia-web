@@ -5,7 +5,8 @@ A=firmado/nubalia.apk; BT=$(ls -d "$ANDROID_HOME"/build-tools/3[4-6].*.* | grep 
 { "$BT/apksigner" verify --verbose --print-certs $A 2>&1; "$BT/zipalign" -c -p 4 $A && echo "alineado bien"; } | tee $S/prueba.txt
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 M="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-34;google_apis;x86_64"; yes | timeout 400 "$M/sdkmanager" "$I" emulator platform-tools >/dev/null 2>&1
-echo no | "$M/avdmanager" create avd -n t -k "$I" -d pixel_6 --force >/dev/null; export PATH="$ANDROID_HOME/platform-tools:$PATH"
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+echo no | "$M/avdmanager" create avd -n t -k "$I" -d pixel_6 --force 2>&1 | tail -3 >> $S/prueba.txt; ls "$ANDROID_AVD_HOME" >> $S/prueba.txt; export PATH="$ANDROID_HOME/platform-tools:$PATH"
 "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
 timeout 240 adb wait-for-device; for i in $(seq 90); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
 foto(){ timeout 40 adb exec-out screencap -p > "$S/$1.png"; }
