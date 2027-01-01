@@ -106,6 +106,7 @@ public class Principal extends Activity {
             p.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, (float) Math.max(0, Math.min(1, volumen)));
             return voz.speak(texto.length() > 400 ? texto.substring(0, 400) : texto, TextToSpeech.QUEUE_FLUSH, p, "n") == TextToSpeech.SUCCESS;
         }
+        @JavascriptInterface public void calla() { if (voz != null) voz.stop(); }
         @JavascriptInterface public boolean guardaFoto(String datos) {
             if (Build.VERSION.SDK_INT < 29 || datos == null || !datos.startsWith("data:image/png;base64,") || datos.length() > 8000000) return false;
             try {
