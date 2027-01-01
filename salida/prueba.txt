@@ -1,0 +1,32 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/36.1.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Nubalia
+Signer #1 certificate SHA-256 digest: 18ba0911380236632cbd6d9c9aaaf75d63acd71640c59ce10762e8ff9cd61f3b
+Signer #1 certificate SHA-1 digest: 4425127d20d6b44de8205f06e4510029dcc9171c
+Signer #1 certificate MD5 digest: c3ca98c090707316164161472c9a085d
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 6e85671cd067a53c8e028242cfb0d552046afda2b6117ca4826f5895135b8136
+Signer #1 public key SHA-1 digest: 29e883907e63666c57924201b035d6a93ba0038d
+Signer #1 public key MD5 digest: 9deae2a4d32d049f1a2ec33c45ef9d4b
+alineado bien
+--- instalar
+adb: no devices/emulators found
+--- registro
+fin
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [t], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file t.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
