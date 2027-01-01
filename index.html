@@ -513,7 +513,7 @@ function enter(id){cierraJ();if(N.exp&&N.exp.room===id&&N.exp.until>now()){toast
 const altoP=()=>R.walls?150:64;
 function fit(){const W=R.w*TW,H=R.h*TH,top=altoP(),ah=Math.max(200,VH-104-126-(rid==='casa'||R.visit?76:0));let z=Math.min(VW/(W+(R.walls?34:18)),ah/(H+top+22));z=clamp(z,.3,1.7);if(rid==='pista')z=Math.max(z,.68);cam.fit=cam.z=z;cam.x=W/2;cam.y0=(H+22-top)/2-(104+ah/2-midY())/z;cam.y=cam.y0;camLim()}
 function camLim(){const W=R.w*TW,H=R.h*TH,z=cam.z,hx=VW/2/z,a=-altoP()+(midY()-104)/z,b2=H+22-(VH-126-midY())/z;cam.x=W+34<=hx*2+1?W/2:clamp(cam.x,hx-17,W+17-hx);cam.y=a>=b2?cam.y0:clamp(cam.y,a,b2)}
-const VER=24;let calD=1.6,verT=-1e9;
+const VER=25;let calD=1.6,verT=-1e9;
 /* si hay una versión más nueva publicada, el juego se actualiza solo */
 async function versionNueva(){if(!FIREBASE||performance.now()-verT<6e4)return;verT=performance.now();try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.text());if(v>VER&&sessionStorage.getItem('v')!==String(v)&&!esJuego()){sessionStorage.setItem('v',v);location.replace(location.pathname+'?v='+v)}}catch(e){}}
 /* en los juegos rápidos baja la resolución si el celular no alcanza */
@@ -1199,7 +1199,7 @@ function incPaso(){if(S.job!=='bombero'||locked()){inc=null;incT=0;return}if(!in
 /* ---------- taller y clínica ---------- */
 const auto_=(i)=>({x:AUX[i][0],y:AUX[i][1],s:(Math.random()*8)|0,a:.35+(i%3)*.5,mal:1,t:0}),pac_=i=>({x:PAX[i][0],y:PAX[i][1],k:1+(Math.random()*5|0),f:i%2?-1:1,mal:1,t:0});
 function salasPaso(){if(rid==='taller'){if(!autos.length)autos=AUX.map((_,i)=>auto_(i));autos.forEach((c,i)=>{if(!c.mal&&T>c.t)autos[i]=auto_(i)})}if(rid==='clinica'){if(!pacs.length)pacs=PAX.map((_,i)=>pac_(i));pacs.forEach((c,i)=>{if(!c.mal&&T>c.t)pacs[i]=pac_(i)})}incPaso();cinePaso();
- if(dj.habla&&T>dj.hasta)dj.habla=0;if(dj.habla&&rid!=='club')callaVoz()}
+ if(dj.habla&&T>dj.hasta)dj.habla=0;if(dj.habla&&rid!=='club'&&!jgo&&!(T<(dj.libre||0)))callaVoz()}
 const acerca=(c,d=2.4)=>{if(Math.hypot(c.x-me.x,c.y-me.y)>d)walk(me,Math.floor(c.x),Math.min(R.h-1,Math.floor(c.y)+1))};
 function arreglar(c){if(!c.mal)return toast('Este carrito ya quedó como nuevo');acerca(c);if(S.job!=='mecanico')return toast('Solo los mecánicos lo reparan. Habla con Empleos Nubalia');const t=pick(Object.entries(FALLA));aguja(t[0],t[1],(ok,pf)=>{if(!ok){son('mal');return toast('Se soltó la tuerca. Intenta otra vez')}c.mal=0;c.t=T+25;son('premio');const q=pagoM(pf?28:20,pf?24:16,'arregla',...(pf?['perfecto']:[]));toast((pf?'¡Reparación perfecta! ':'¡Carrito reparado! ')+'+'+q+' monedas')})}
 function curarM(c){if(!c.mal)return toast('Esta mascota ya está feliz');acerca(c);if(S.job!=='veterinario')return toast('Solo los veterinarios la atienden. Habla con Empleos Nubalia');memoria(PET[c.k].n,c.k,(ok,pf)=>{if(!ok){son('mal');return toast(PET[c.k].n+' se puso nerviosa. Intenta otra vez')}c.mal=0;c.t=T+25;son('premio');const q=pagoM(pf?30:20,pf?24:16,'vet',...(pf?['vetpro']:[]));toast('¡'+PET[c.k].n+' está feliz! +'+q+' monedas')})}
@@ -2388,7 +2388,7 @@ function globosC(){for(const a of ag){const c=a===me?S.cum:a.real&&N.cum[a.real]
 /* ========== AJUSTES ========== */
 let mmG=null;const maestro=()=>{if(!mmG){mmG=AC.createGain();mmG.gain.value=vM();mmG.connect(AC.destination)}return mmG},vM=()=>(S.vm??100)/100,vE=()=>(S.ve??100)/100,vV=()=>(S.vv??100)/100;
 P.ajus=B=>{$('ttl').textContent='Ajustes';const ba=(t,k,f)=>{const o=el('b',{textContent:(S[k]??100)+'%'}),i=el('input',{type:'range',min:0,max:100,step:5,value:S[k]??100,id:'aj'+k,style:'width:100%;height:36px;accent-color:#ff6b57'});i.oninput=()=>{S[k]=+i.value;o.textContent=i.value+'%';if(mmG)mmG.gain.value=vM()};i.onchange=()=>{save();f&&f()};return el('div',{style:'margin-bottom:10px'},el('label',{htmlFor:'aj'+k,style:'display:flex;justify-content:space-between'},t,o),i)},sw=(t,k,d,f)=>{const v=S[k]??d;return press(el('button',{textContent:t+(v?': sí':': no'),onclick(){S[k]=v?0:1;audio();save();f&&f();open('ajus')}}),v)};
- B.append(el('b',{className:'sec',textContent:'Volumen'}),ba('Música','vm'),ba('Efectos','ve',()=>{audio();son('bien')}),ba('Voces','vv',()=>{audio();voz('Así sueno yo')}),el('b',{className:'sec',textContent:'Encender o apagar'}),el('div',{className:'opts'},sw('Sonidos','snd',1),sw('Música','mus',1),sw('Voces','voz',1),sw('Vibración','vib',1,()=>vib(40)),sw('Modo ahorro','aho',0,resize),sw('Conexión directa en fútbol','dir',1)),el('p',{style:'font-size:14px;margin:6px 0 12px',textContent:'El modo ahorro baja la nitidez y los efectos. Úsalo si el juego va lento o se calienta el celular.'}),el('div',{className:'acts'},el('button',{textContent:'Repetir la bienvenida',onclick(){S.guia=1;S.bie=0;S.gb={...S.st};S.gr=1;save();open('')}}),el('button',{textContent:'Reportar un error',onclick(){open('error')}})))};
+ B.append(el('b',{className:'sec',textContent:'Volumen'}),ba('Música','vm'),ba('Efectos','ve',()=>{audio();son('bien')}),ba('Voces','vv',()=>{audio();dj.libre=T+5;voz('Así sueno yo')}),el('b',{className:'sec',textContent:'Encender o apagar'}),el('div',{className:'opts'},sw('Sonidos','snd',1),sw('Música','mus',1),sw('Voces','voz',1),sw('Vibración','vib',1,()=>vib(40)),sw('Modo ahorro','aho',0,resize),sw('Conexión directa en fútbol','dir',1)),el('p',{style:'font-size:14px;margin:6px 0 12px',textContent:'El modo ahorro baja la nitidez y los efectos. Úsalo si el juego va lento o se calienta el celular.'}),el('div',{className:'acts'},el('button',{textContent:'Repetir la bienvenida',onclick(){S.guia=1;S.bie=0;S.gb={...S.st};S.gr=1;save();open('')}}),el('button',{textContent:'Reportar un error',onclick(){open('error')}})))};
 
 /* ========== REPORTAR UN ERROR ========== */
 const ERR_=[];addEventListener('error',e=>{if(ERR_.length<6)ERR_.push(String(e.message).slice(0,140)+' @'+e.lineno+':'+e.colno)});addEventListener('unhandledrejection',e=>{if(ERR_.length<6)ERR_.push('P: '+String(e.reason&&e.reason.message||e.reason).slice(0,140))});let errT=0;
@@ -2433,6 +2433,7 @@ const NAPP=window.NubaliaApp||null;
 window.atrasApp=()=>{if(!$('sheet').hidden){open('');return $('sheet').hidden?1:0}if(jgo){$('jgx').click();return 1}return 0};
 window.finVozApp=()=>{dj.habla=0};
 if(NAPP&&NAPP.habla){const _v=voz;voz=(m,o={})=>{if(S.voz===0||document.hidden)return;dj.nv=(dj.nv||0)+1;dj.habla=dj.nv;dj.hasta=T+12;try{if(!NAPP.habla(paraVoz(m),o.r||1.08,o.p||.82,vV()))dj.habla=0}catch(e){dj.habla=0;_v(m,o)}}}
+if(NAPP&&NAPP.calla){callaVoz=()=>{if(dj.habla){NAPP.calla();dj.habla=0}}}
 
 /* ---------- Inicio ---------- */
 function start(d){if(d&&d.S)S={...fresh(),...d.S};Object.assign(ROOMS.casa,medC(S.cs));aspecto();S.home=S.home.filter(f=>F[f.t]);S.food=S.food||{};resize();dia();pintaVida();$('cash').textContent=S.cash;enter(d&&ROOMS[d.rid]?d.rid:'casa');if(!S.name&&!FIREBASE)open('me');netInit();if(S.hold)setTimeout(sentencia,1500);requestAnimationFrame(loop)}
