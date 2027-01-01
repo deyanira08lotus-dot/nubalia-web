@@ -21,12 +21,75 @@ Signer #1 public key SHA-256 digest: 6e85671cd067a53c8e028242cfb0d552046afda2b61
 Signer #1 public key SHA-1 digest: 29e883907e63666c57924201b035d6a93ba0038d
 Signer #1 public key MD5 digest: 9deae2a4d32d049f1a2ec33c45ef9d4b
 alineado bien
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+t.avd
+t.ini
 --- instalar
-adb: no devices/emulators found
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.nubalia.juego/.Principal }
+Status: ok
+LaunchState: COLD
+Activity: com.nubalia.juego/.Principal
+TotalTime: 1888
+WaitTime: 1890
+Complete
 --- registro
+01-01 09:56:40.628  1042  1042 D CarrierSvcBindHelper: onPackageAdded: com.nubalia.juego
+01-01 09:56:40.629   523   795 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.nubalia.juego, mAppProcessToken='null'}
+01-01 09:56:40.651  1042  1311 D ImsResolver: maybeAddedImsService, packageName: com.nubalia.juego
+01-01 09:56:40.722   828   828 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.nubalia.juego, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 09:56:40.754  1042  1042 D CarrierSvcBindHelper: onPackageModified: com.nubalia.juego
+01-01 09:56:40.761  1042  1311 D ImsResolver: maybeAddedImsService, packageName: com.nubalia.juego
+01-01 09:56:40.833   523  1832 V SplashScreenExceptionList: SplashScreen checking exception for package com.nubalia.juego (target sdk:34) -> false
+01-01 09:56:40.838   827   859 V WindowManagerShell: Transition requested: android.os.BinderProxy@2849ea TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.nubalia.juego/.Principal } baseActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} topActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} origActivity=null realActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} numActivities=1 lastActiveTime=41175 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ca8f4db} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{aed2b78 com.nubalia.juego.Principal} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 09:56:40.839   523  1832 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nubalia.juego/.Principal} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 09:56:40.869   523   552 I ActivityManager: Start proc 3951:com.nubalia.juego/u0a192 for next-top-activity {com.nubalia.juego/com.nubalia.juego.Principal}
+01-01 09:56:40.870   523   982 D CoreBackPreview: Window{9304053 u0 Splash Screen com.nubalia.juego}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@de5968e, mPriority=0, mIsAnimationCallback=false}
+01-01 09:56:41.557  3951  3951 D nativeloader: Configuring clns-6 for other apk /data/app/~~8EfX9bD4ps1TFZI6jqURLg==/com.nubalia.juego-QpYqB98qpvpzprqb16DBuw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~8EfX9bD4ps1TFZI6jqURLg==/com.nubalia.juego-QpYqB98qpvpzprqb16DBuw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.nubalia.juego
+01-01 09:56:41.604  3951  3951 V GraphicsEnvironment: ANGLE GameManagerService for com.nubalia.juego: false
+01-01 09:56:41.604  3951  3951 V GraphicsEnvironment: com.nubalia.juego is not listed in per-application setting
+01-01 09:56:41.709   523   540 V WindowManager: Sent Transition #7 createdAt=01-01 09:56:40.826 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.nubalia.juego/.Principal } baseActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} topActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} origActivity=null realActivity=ComponentInfo{com.nubalia.juego/com.nubalia.juego.Principal} numActivities=1 lastActiveTime=41175 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{aeeaa3d Task{579f006 #8 type=standard A=10192:com.nubalia.juego}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{7ab4232 com.nubalia.juego.Principal} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 09:56:41.712   523   540 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{aeeaa3d Task{579f006 #8 type=standard A=10192:com.nubalia.juego}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x3e5beae sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6c29b83 Task{fa40a34 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf2c8e6f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 09:56:41.806  3951  4034 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.nubalia.juego/app_webview/variations_seed_new"
+01-01 09:56:41.806  3951  4034 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.nubalia.juego/app_webview/variations_seed"
+01-01 09:56:42.187   523   552 I ActivityManager: Start proc 4065:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.nubalia.juego/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 09:56:42.225   523  1827 D ConnectivityService: requestNetwork for uid/pid:10192/3951 activeRequest: null callbackRequest: 108 [NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.nubalia.juego UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-01 09:56:42.255   523   748 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.nubalia.juego UnderlyingNetworks: Null] ]
+01-01 09:56:42.256   523   748 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.nubalia.juego UnderlyingNetworks: Null] ]
+01-01 09:56:42.264   523   748 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.nubalia.juego UnderlyingNetworks: Null] ]
+01-01 09:56:42.265   523   748 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.nubalia.juego UnderlyingNetworks: Null] ]
+01-01 09:56:42.437   523  2424 D CoreBackPreview: Window{9c0c78c u0 com.nubalia.juego/com.nubalia.juego.Principal}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9fe1105, mPriority=0, mIsAnimationCallback=false}
+01-01 09:56:42.720   523   540 I ActivityTaskManager: Displayed com.nubalia.juego/.Principal for user 0: +1s888ms
+01-01 09:56:42.860   523  1832 I ImeTracker: com.nubalia.juego:a036a796: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 09:56:42.860   523  1832 I ImeTracker: com.nubalia.juego:a036a796: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 09:56:42.916  1541  1541 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.nubalia.juego fieldId=0 fieldName=null extras=null}, false)
+01-01 09:56:43.396   523  1730 W InputManager-JNI: Input channel object '9304053 Splash Screen com.nubalia.juego (client)' was disposed without first being removed with the input manager!
+01-01 09:56:43.398   523   590 D CoreBackPreview: Window{9304053 u0 Splash Screen com.nubalia.juego EXITING}: Setting back callback null
+01-01 09:56:44.894  1645  1645 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.nubalia.juego], userId:[0], reason:[package is added.].
+01-01 09:56:45.240  1645  1645 I AiAiEcho: AppFetcherImpl onPackageChanged com.nubalia.juego.
+01-01 09:56:45.241  1645  2943 I AiAiEcho: AppIndexer Package:[com.nubalia.juego] UserProfile:[0] Enabled:[true].
+01-01 09:56:45.241  1645  2943 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.nubalia.juego], userId:[0], reason:[package is updated.].
+01-01 09:56:50.747  3951  3951 I chromium: [INFO:CONSOLE(322)] "Info: The current domain is not authorized for OAuth operations. This will prevent signInWithPopup, signInWithRedirect, linkWithPopup and linkWithRedirect from working. Add your domain (deyanira08lotus-dot.github.io) to the OAuth redirect domains list in the Firebase console -> Authentication -> Settings -> Authorized domains tab.", source: https://nubalia-c47b4.firebaseapp.com/__/auth/iframe.js (322)
+01-01 09:57:05.857  1387  4637 I FontLog : Package com.nubalia.juego has no metadata [CONTEXT service_id=132 ]
+01-01 09:57:05.906  1442  4088 I BlockstoreStorage: Clearing Blockstore Data for package com.nubalia.juego [CONTEXT service_id=258 ]
+01-01 09:57:29.208  1541  1541 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.nubalia.juego fieldId=0 fieldName=null extras=null}, false)
+01-01 09:57:36.027   523   540 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6c29b83 Task{fa40a34 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xf2c8e6f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{aeeaa3d Task{579f006 #8 type=standard A=10192:com.nubalia.juego}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x3e5beae sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{f53ac0c token=android.os.Binder@4158b3f})/@0x15832d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+    versionCode=2 minSdk=24 targetSdk=34
+    versionName=1.1
 fin
-INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
-INFO         | Graphics backend: gfxstream
-ERROR        | Unknown AVD name [t], use -list-avds to see valid list.
-ERROR        | HOME is defined but there is no file t.ini in $HOME/.android/avd
-ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27043 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Wait for emulator (pid 2482) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
