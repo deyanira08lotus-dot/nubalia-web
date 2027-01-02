@@ -3,6 +3,8 @@ package com.nubalia.juego;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -31,6 +33,7 @@ public class Principal extends Activity {
     WebView visor;
     TextToSpeech voz;
     volatile boolean vozLista;
+    static volatile boolean viva;
     long atras;
 
     @Override protected void onCreate(Bundle b) {
@@ -87,8 +90,8 @@ public class Principal extends Activity {
         });
     }
 
-    @Override protected void onPause() { super.onPause(); if (voz != null) voz.stop(); visor.onPause(); }
-    @Override protected void onResume() { super.onResume(); visor.onResume(); }
+    @Override protected void onPause() { super.onPause(); viva = false; if (voz != null) voz.stop(); visor.onPause(); }
+    @Override protected void onResume() { super.onResume(); viva = true; visor.onResume(); }
     @Override protected void onDestroy() {
         if (voz != null) voz.shutdown();
         WebView v = visor; visor = null;
@@ -96,7 +99,13 @@ public class Principal extends Activity {
         super.onDestroy();
     }
 
-    /** Solo lo que el juego necesita: hablar y guardar una foto del juego. */
+    boolean puedeAvisar() { return Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED; }
+
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) {
+        if (q == 7 && visor != null) visor.evaluateJavascript("window.permisoApp&&permisoApp(" + (puedeAvisar() ? 1 : 0) + ")", null);
+    }
+
+    /** Solo lo que el juego necesita: hablar, guardar una foto del juego y avisar. */
     class Puente {
         @JavascriptInterface public boolean habla(String texto, double ritmo, double tono, double volumen) {
             if (!vozLista || texto == null) return false;
@@ -106,6 +115,23 @@ public class Principal extends Activity {
             p.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, (float) Math.max(0, Math.min(1, volumen)));
             return voz.speak(texto.length() > 400 ? texto.substring(0, 400) : texto, TextToSpeech.QUEUE_FLUSH, p, "n") == TextToSpeech.SUCCESS;
         }
+        /** 1 = permitido, 0 = se está preguntando */
+        @JavascriptInterface public int pideAvisos() {
+            if (puedeAvisar()) return 1;
+            runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7); });
+            return 0;
+        }
+        /** Guarda la sesión solo en este celular para revisar mensajes con el juego cerrado. */
+        @JavascriptInterface public boolean avisos(String uid, String renueva, String amigos) {
+            if (uid == null || !uid.matches("[A-Za-z0-9]{6,60}") || renueva == null || renueva.length() < 20 || renueva.length() > 4000 || amigos == null || amigos.length() > 20000) return false;
+            SharedPreferences d = Vigia.datos(Principal.this);
+            boolean nuevo = !uid.equals(d.getString("uid", null));
+            SharedPreferences.Editor e = d.edit().putString("uid", uid).putString("ren", renueva).putString("amigos", amigos);
+            if (nuevo) e.putString("visto", "{}");
+            e.apply();
+            return Vigia.programa(Principal.this);
+        }
+        @JavascriptInterface public void avisosFuera() { Vigia.olvida(Principal.this); }
         @JavascriptInterface public void calla() { if (voz != null) voz.stop(); }
         @JavascriptInterface public boolean guardaFoto(String datos) {
             if (Build.VERSION.SDK_INT < 29 || datos == null || !datos.startsWith("data:image/png;base64,") || datos.length() > 8000000) return false;
