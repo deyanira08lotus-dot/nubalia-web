@@ -1,11 +1,23 @@
 /usr/local/lib/android/sdk/build-tools/36.1.0 /usr/local/lib/android/sdk/platforms/android-36/android.jar
-Note: src/com/nubalia/juego/Principal.java uses or overrides a deprecated API.
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-package: name='com.nubalia.juego' versionCode='2' versionName='1.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.nubalia.juego' versionCode='3' versionName='1.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 minSdkVersion:'24'
 targetSdkVersion:'34'
 uses-permission: name='android.permission.INTERNET'
 uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
 uses-permission: name='android.permission.VIBRATE'
-application-label:'Nubalia'
-application-icon-160:'res/mipmap-anydpi-v26/icono.xml'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+Note: src/com/nubalia/juego/Consulta.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+bien: primer aviso
+bien: renueva
+bien: no repite
+bien: mensaje posterior
+bien: amigo sin insistir
+bien: amigo 4 horas despues
+bien: servidor caido
+bien: sesion vencida
+bien: cuenta distinta
+PRUEBA COMPLETA
