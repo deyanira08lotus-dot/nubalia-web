@@ -20,7 +20,7 @@ import org.json.JSONObject;
 
 /** Revisa cada 15 minutos o más, aunque el juego esté cerrado. Solo funciona si el jugador activó los avisos. */
 public class Vigia extends JobService {
-    static final String CLAVE = "AIzaSyC8y1Om893UONbsGJ1Z1cRY4QRHGyN3iFU", BASE = "", CANAL = "avisos";
+    static final String CLAVE = "AIzaSyC8y1Om893UONbsGJ1Z1cRY4QRHGyN3iFU", BASE = "https://nubalia-c47b4-default-rtdb.firebaseio.com", CANAL = "avisos";
     static final int TAREA = 7;
     volatile boolean parar;
 
